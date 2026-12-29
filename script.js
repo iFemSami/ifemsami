@@ -280,6 +280,64 @@
   load();
 })();
 
+// ---- Background music (YouTube, starts when the visitor enters) ----
+(function () {
+  const VIDEO_ID = 'kjyk2maXrUo';
+  const host = document.getElementById('bgm');
+  if (!host) return;
+  let player = null;
+  let ready = false;
+  let wantPlay = false;
+
+  function wishPlay() {
+    wantPlay = true;
+    if (ready && player && player.playVideo) player.playVideo();
+  }
+
+  const enter = document.getElementById('enter');
+  if (enter) {
+    enter.addEventListener('click', wishPlay);
+    enter.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') wishPlay();
+    });
+  }
+
+  window.onYouTubeIframeAPIReady = function () {
+    player = new YT.Player('bgm', {
+      width: '1',
+      height: '1',
+      videoId: VIDEO_ID,
+      playerVars: {
+        autoplay: 0,
+        controls: 0,
+        disablekb: 1,
+        fs: 0,
+        playsinline: 1,
+        loop: 1,
+        playlist: VIDEO_ID,
+        rel: 0
+      },
+      events: {
+        onReady: function (e) {
+          ready = true;
+          e.target.setVolume(40);
+          if (wantPlay) e.target.playVideo();
+        },
+        onStateChange: function (e) {
+          if (e.data === YT.PlayerState.ENDED) {
+            e.target.seekTo(0);
+            e.target.playVideo();
+          }
+        }
+      }
+    });
+  };
+
+  const tag = document.createElement('script');
+  tag.src = 'https://www.youtube.com/iframe_api';
+  document.head.appendChild(tag);
+})();
+
 // ---- View counter ----
 (function () {
   const el = document.getElementById('views');

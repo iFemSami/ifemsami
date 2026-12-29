@@ -143,18 +143,6 @@ body{
 
 .name-verified{filter:drop-shadow(0 0 8px rgba(29,155,240,.45))}
 
-.badges{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
-.dbadge{
-  display:inline-flex;align-items:center;gap:5px;
-  padding:4px 9px;border-radius:999px;
-  background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.09);
-  font-size:11px;font-weight:600;line-height:1.2;color:#fff;white-space:nowrap;
-}
-.dbadge svg{flex-shrink:0}
-.db-early{color:#ff8ad4;border-color:rgba(255,138,212,.32);background:rgba(255,138,212,.10)}
-.db-coder{color:#7fe08a;border-color:rgba(127,224,138,.32);background:rgba(127,224,138,.10)}
-.db-gold{color:#ffcf5c;border-color:rgba(255,207,92,.32);background:rgba(255,207,92,.10)}
-
 .meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
 .meta-item{display:inline-flex;align-items:center;gap:6px;font-size:16px;opacity:.7}
 .meta-item svg{opacity:.95}
@@ -402,6 +390,10 @@ body{
   opacity:0;transition:opacity .7s ease;pointer-events:none;
 }
 .credit.show{opacity:1}
+
+/* Hidden YouTube background music player */
+#bgm{position:fixed;right:0;bottom:0;width:1px;height:1px;overflow:hidden;opacity:.01;pointer-events:none;z-index:-1}
+#bgm iframe{width:1px;height:1px;border:0}
 
 /* ---------- Mobile ---------- */
 @media (max-width:640px){
