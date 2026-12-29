@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 250" width="760" height="250">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffe3f1"/>
+      <stop offset=".5" stop-color="#ffd0e8"/>
+      <stop offset="1" stop-color="#f3d1ff"/>
+    </linearGradient>
+    <linearGradient id="hair" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffa6d2"/>
+      <stop offset="1" stop-color="#ff7db8"/>
+    </linearGradient>
+    <linearGradient id="iris" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#6f5cff"/>
+      <stop offset="1" stop-color="#b07bff"/>
+    </linearGradient>
+    <radialGradient id="glow" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#fff" stop-opacity=".85"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="760" height="250" fill="url(#bg)"/>
+  <circle cx="380" cy="128" r="120" fill="url(#glow)"/>
+
+  <!-- sparkles and hearts -->
+  <g fill="#ff8fc7" opacity=".55">
+    <path d="M96 70c0-6 8-8 11-2 3-6 11-4 11 2 0 7-11 13-11 13S96 77 96 70z"/>
+    <path d="M642 150c0-5 7-7 10-2 3-5 10-3 10 2 0 6-10 11-10 11s-10-5-10-11z"/>
+    <path d="M130 176c0-4 5-5 7-1 2-4 7-3 7 1 0 4-7 8-7 8s-7-4-7-8z"/>
+    <path d="M616 58c0-4 6-5 8-1 2-4 8-3 8 1 0 5-8 9-8 9s-8-4-8-9z"/>
+  </g>
+  <g fill="#fff" opacity=".9">
+    <path d="M170 96l4 10 10 4-10 4-4 10-4-10-10-4 10-4z"/>
+    <path d="M590 102l3 8 8 3-8 3-3 8-3-8-8-3 8-3z"/>
+    <path d="M206 52l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/>
+    <circle cx="520" cy="58" r="4"/>
+    <circle cx="268" cy="194" r="3"/>
+    <circle cx="492" cy="200" r="3"/>
+  </g>
+
+  <!-- twin tails -->
+  <ellipse cx="284" cy="142" rx="26" ry="50" fill="url(#hair)"/>
+  <ellipse cx="476" cy="142" rx="26" ry="50" fill="url(#hair)"/>
+  <circle cx="296" cy="112" r="10" fill="#ffd1e8"/>
+  <circle cx="464" cy="112" r="10" fill="#ffd1e8"/>
+
+  <!-- back hair -->
+  <ellipse cx="380" cy="122" rx="74" ry="72" fill="url(#hair)"/>
+
+  <!-- face -->
+  <ellipse cx="380" cy="132" rx="52" ry="49" fill="#ffe7dc"/>
+
+  <!-- side locks -->
+  <path d="M328 118c-8 20-6 42 2 58 4-16 6-34 6-52z" fill="url(#hair)"/>
+  <path d="M432 118c8 20 6 42-2 58-4-16-6-34-6-52z" fill="url(#hair)"/>
+
+  <!-- bangs -->
+  <path d="M326 126c-2-56 110-56 108 0-8-20-22-26-34-18-10-18-36-18-46 0-12-8-22-2-28 18z" fill="url(#hair)"/>
+
+  <!-- eyes -->
+  <g>
+    <ellipse cx="360" cy="136" rx="11" ry="14" fill="#fff"/>
+    <ellipse cx="360" cy="138" rx="8.5" ry="11" fill="url(#iris)"/>
+    <circle cx="357" cy="133" r="3" fill="#fff"/>
+    <circle cx="363" cy="143" r="1.6" fill="#fff" opacity=".8"/>
+    <ellipse cx="400" cy="136" rx="11" ry="14" fill="#fff"/>
+    <ellipse cx="400" cy="138" rx="8.5" ry="11" fill="url(#iris)"/>
+    <circle cx="397" cy="133" r="3" fill="#fff"/>
+    <circle cx="403" cy="143" r="1.6" fill="#fff" opacity=".8"/>
+  </g>
+  <path d="M346 118c8-5 20-5 27-1" fill="none" stroke="#e06aa2" stroke-width="3" stroke-linecap="round"/>
+  <path d="M387 117c8-4 20-4 27 1" fill="none" stroke="#e06aa2" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- blush and mouth -->
+  <ellipse cx="342" cy="153" rx="9" ry="4.5" fill="#ffa8c4" opacity=".75"/>
+  <ellipse cx="418" cy="153" rx="9" ry="4.5" fill="#ffa8c4" opacity=".75"/>
+  <path d="M372 157c4 6 12 6 16 0" fill="none" stroke="#d9578f" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- sakura hairclip -->
+  <g transform="translate(426 100)">
+    <circle cx="0" cy="-8" r="6" fill="#ffd6ea"/>
+    <circle cx="7.6" cy="-2.5" r="6" fill="#ffd6ea"/>
+    <circle cx="4.7" cy="6.5" r="6" fill="#ffd6ea"/>
+    <circle cx="-4.7" cy="6.5" r="6" fill="#ffd6ea"/>
+    <circle cx="-7.6" cy="-2.5" r="6" fill="#ffd6ea"/>
+    <circle cx="0" cy="0" r="4" fill="#ffb03b"/>
+  </g>
+
+  <!-- name -->
+  <text x="380" y="226" text-anchor="middle" font-family="'Comic Sans MS','Trebuchet MS',Verdana,sans-serif" font-size="30" font-weight="700" fill="#fff" stroke="#e75480" stroke-width="6" paint-order="stroke" letter-spacing="2">ifemsami</text>
+</svg>
