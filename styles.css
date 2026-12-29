@@ -275,10 +275,15 @@ body{
 .album-item{
   position:relative;display:block;aspect-ratio:1/1;overflow:hidden;border-radius:16px;
   border:1px solid rgba(255,255,255,.08);background:rgba(255,255,255,.03);
+  cursor:zoom-in;-webkit-tap-highlight-color:transparent;
   animation:socialIn .5s cubic-bezier(.2,.8,.2,1) both;
   animation-delay:calc(var(--i,0) * 50ms);
 }
-.album-item img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .35s ease}
+.album-item img{
+  width:100%;height:100%;object-fit:cover;display:block;transition:transform .35s ease;
+  pointer-events:none;user-select:none;-webkit-user-select:none;
+  -webkit-user-drag:none;user-drag:none;-webkit-touch-callout:none;
+}
 .album-item:hover img{transform:scale(1.04)}
 .album-item.nsfw{border-color:rgba(255,90,90,.32)}
 
@@ -364,6 +369,33 @@ body{
 .ach-step span{font-size:13px;color:rgba(255,255,255,.62)}
 .adult-content ul{margin:10px 0 0 18px;font-size:13px;line-height:1.7}
 
+/* Lightbox photo viewer (photos stay on the site) */
+.lightbox{
+  position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;
+  padding:20px;background:rgba(5,4,8,.92);
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  animation:lbIn .25s ease both;
+}
+.lightbox[hidden]{display:none}
+.lightbox img{
+  max-width:min(920px,100%);max-height:88vh;width:auto;height:auto;object-fit:contain;
+  border-radius:18px;border:1px solid rgba(255,255,255,.14);
+  box-shadow:0 30px 80px rgba(0,0,0,.6);
+  pointer-events:none;user-select:none;-webkit-user-select:none;
+  -webkit-user-drag:none;user-drag:none;-webkit-touch-callout:none;
+  animation:lbZoom .3s cubic-bezier(.2,.8,.2,1) both;
+}
+.lightbox-close{
+  position:absolute;top:16px;right:16px;width:42px;height:42px;border-radius:50%;
+  border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.1);color:#fff;
+  font:inherit;font-size:24px;line-height:1;cursor:pointer;display:grid;place-items:center;
+  transition:background .2s ease,transform .2s ease;
+}
+.lightbox-close:hover{background:rgba(255,255,255,.2);transform:scale(1.06)}
+.lightbox-close:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@keyframes lbIn{from{opacity:0}to{opacity:1}}
+@keyframes lbZoom{from{opacity:0;transform:scale(.94)}to{opacity:1;transform:none}}
+
 .credit{
   position:fixed;left:0;right:0;bottom:14px;text-align:center;z-index:10;
   font-size:12px;color:rgba(255,255,255,.35);letter-spacing:.5px;
@@ -405,4 +437,5 @@ body{
   .album-item.broken .shards i{animation:none !important;opacity:0}
   .ach-line,.ach-area,.ach-dot{animation:none !important;opacity:1}
   .ach-pulse{animation:none !important;opacity:0}
+  .lightbox,.lightbox img{animation:none !important}
 }

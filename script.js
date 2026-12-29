@@ -156,30 +156,82 @@
     }
   }
 
+  const lb = document.getElementById('lightbox');
+  const lbImg = document.getElementById('lightboxImg');
+  const lbClose = document.getElementById('lightboxClose');
+  let lastFocus = null;
+
+  function openLightbox(src, alt) {
+    if (!lb || !lbImg) return;
+    lastFocus = document.activeElement;
+    lbImg.src = src;
+    lbImg.alt = alt || '';
+    lb.hidden = false;
+    document.body.style.overflow = 'hidden';
+    if (lbClose) lbClose.focus();
+  }
+
+  function closeLightbox() {
+    if (!lb || lb.hidden) return;
+    lb.hidden = true;
+    lbImg.removeAttribute('src');
+    document.body.style.overflow = '';
+    if (lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+
+  // Photos stay on the site: no new tab, no context menu, no drag to save.
+  [grid, lb].forEach((el) => {
+    if (!el) return;
+    el.addEventListener('contextmenu', (e) => e.preventDefault());
+    el.addEventListener('dragstart', (e) => e.preventDefault());
+  });
+  grid.addEventListener('selectstart', (e) => e.preventDefault());
+  if (lb) {
+    lb.addEventListener('click', (e) => {
+      if (e.target === lb || e.target === lbClose) closeLightbox();
+    });
+  }
+  addEventListener('keydown', (e) => { if (e.key === 'Escape') closeLightbox(); });
+
   function render(items) {
     grid.textContent = '';
     const frag = document.createDocumentFragment();
     items.forEach((item, i) => {
       const nsfw = isNsfw(item.name);
-      const card = document.createElement('a');
+      const alt = nsfw ? '18+ photo' : stem(item.name);
+      const card = document.createElement('div');
       card.className = 'album-item' + (nsfw ? ' nsfw' : '');
-      card.href = item.src;
-      card.target = '_blank';
-      card.rel = 'noopener noreferrer';
+      card.setAttribute('role', 'button');
+      card.setAttribute('tabindex', '0');
+      card.setAttribute('aria-label', (nsfw ? '18+ photo' : alt) + '. Open in viewer.');
       card.style.setProperty('--i', i);
 
       const img = document.createElement('img');
       img.src = item.src;
-      img.alt = nsfw ? '18+ photo' : stem(item.name);
+      img.alt = alt;
       img.loading = 'lazy';
+      img.draggable = false;
       card.appendChild(img);
+
+      const isBroken = () => card.classList.contains('broken');
+
+      card.addEventListener('click', () => {
+        if (nsfw && !isBroken()) return;
+        openLightbox(item.src, alt);
+      });
+      card.addEventListener('keydown', (e) => {
+        if (e.key !== 'Enter' && e.key !== ' ') return;
+        e.preventDefault();
+        if (nsfw && !isBroken()) { breakGlass(); return; }
+        openLightbox(item.src, alt);
+      });
+
+      let breakGlass = () => {};
 
       if (nsfw) {
         const glass = document.createElement('span');
         glass.className = 'glass';
-        glass.setAttribute('role', 'button');
-        glass.setAttribute('tabindex', '0');
-        glass.setAttribute('aria-label', '18+ photo. Hover or tap to break the glass.');
+        glass.setAttribute('aria-hidden', 'true');
         glass.innerHTML =
           '<span class="glass-face">' +
             '<svg class="glass-lock" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>' +
@@ -187,21 +239,14 @@
           '</span><span class="shards"></span>';
         addShards(glass);
 
-        const breakGlass = () => {
-          if (card.classList.contains('broken')) return;
+        breakGlass = () => {
+          if (isBroken()) return;
           card.classList.add('broken');
-          glass.setAttribute('aria-hidden', 'true');
-          glass.removeAttribute('role');
-          glass.tabIndex = -1;
         };
         card.addEventListener('mouseenter', breakGlass);
-        card.addEventListener('click', (e) => {
-          if (!card.classList.contains('broken')) { e.preventDefault(); breakGlass(); }
-        });
-        card.addEventListener('keydown', (e) => {
-          if (!card.classList.contains('broken') && (e.key === 'Enter' || e.key === ' ')) {
-            e.preventDefault(); breakGlass();
-          }
+        glass.addEventListener('click', (e) => {
+          e.stopPropagation();
+          breakGlass();
         });
         card.appendChild(glass);
       }
