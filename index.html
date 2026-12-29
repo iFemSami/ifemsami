@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#99c5ff">
+<title>iFemSami</title>
+<meta name="description" content="Just a soulless femboy :3 coder and data analysis">
+<meta property="og:title" content="iFemSami">
+<meta property="og:description" content="Just a soulless femboy :3 coder and data analysis">
+<meta property="og:type" content="profile">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%230b0a12'/%3E%3Cpath d='M11 24c2.5-8 7-12 14-14-1.5 7-5 12-11 14' fill='none' stroke='%2399c5ff' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- Background -->
+<div class="bg" aria-hidden="true">
+  <div class="blob b1"></div>
+  <div class="blob b2"></div>
+  <div class="blob b3"></div>
+  <div class="blob b4"></div>
+  <canvas id="stars"></canvas>
+</div>
+
+<!-- Top left logo -->
+<a class="logo-btn" href="#" aria-label="Home" onclick="return false">
+  <svg viewBox="0 0 24 24" width="22" height="22" fill="none">
+    <path d="M5 19c2-7 6-11 12-13-1 6-4 11-9 13" stroke="#7fb6ff" stroke-width="2" stroke-linecap="round"/>
+    <path d="M8 16c3-1 6-1 9 1" stroke="#cfe4ff" stroke-width="2" stroke-linecap="round"/>
+  </svg>
+</a>
+
+<!-- Boot / age gate -->
+<section class="gate" id="gate" role="dialog" aria-label="Age check">
+  <div class="gate-inner">
+    <div class="gate-head">
+      <div>
+        <h1>frail.lol</h1>
+        <p class="copy">(C) 2015-2026 frail.lol. All rights reserved.</p>
+      </div>
+      <img class="gate-avatar" src="img/avatar.jpg" alt="Avatar">
+    </div>
+    <p class="boot init">Initializing profile system</p>
+    <p class="boot" data-line><span>[</span> <em class="ok">OK</em> <span>]</span> Loading shared services...</p>
+    <p class="boot" data-line><span>[</span> <em class="ok">OK</em> <span>]</span> Starting NetworkManager...</p>
+    <p class="boot" data-line><span>[</span> <em class="bad">FAILED</em> <span>]</span> Service timeout: NetworkManager...</p>
+    <p class="gate-enter" id="enter" role="button" tabindex="0">「NSFW +18 press to enter 」</p>
+  </div>
+</section>
+
+<!-- Profile -->
+<main class="wrap" id="profile" aria-hidden="true">
+  <article class="card">
+    <div class="banner">
+      <img src="img/banner.jpg" alt="Banner Image">
+      <div class="banner-fade"></div>
+    </div>
+
+    <div class="content">
+      <div class="avatar">
+        <img src="img/avatar.jpg" alt="Avatar Image">
+      </div>
+
+      <div class="info">
+        <div class="name-row">
+          <h2 class="name">
+            <span class="name-text">iFemSami</span>
+            <span class="petals" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+          </h2>
+          <div class="badge" title="Verified">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#99c5ff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 2v20M4.2 6.5l15.6 11M19.8 6.5L4.2 17.5"/>
+              <path d="M12 5l-2-2M12 5l2-2M12 19l-2 2M12 19l2 2"/>
+            </svg>
+          </div>
+        </div>
+
+        <div class="meta">
+          <span class="meta-item">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="#99c5ff"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5Z"/></svg>
+            <span>Pornhub HQ</span>
+          </span>
+        </div>
+
+        <p class="bio">Just a soulless femboy :3 coder and data analysis</p>
+
+        <div class="tags">
+          <span class="tag">Rust - python - assembly MIPS</span>
+          <span class="tag">valorant</span>
+          <span class="tag">CS2</span>
+          <span class="tag">Overwatch</span>
+        </div>
+      </div>
+
+      <div class="footer">
+        <span class="views">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="#99c5ff" stroke-width="2">
+            <path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12Z"/>
+            <circle cx="12" cy="12" r="2.6" fill="#99c5ff" stroke="none"/>
+          </svg>
+          <span id="views">1</span>
+        </span>
+      </div>
+    </div>
+  </article>
+</main>
+
+<div class="credit">frail.lol/</div>
+
+<script src="script.js"></script>
+</body>
+</html>

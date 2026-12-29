@@ -1,0 +1,44 @@
+OPEN THE PULL REQUEST FOR ifemsami.is-a.dev
+
+Everything else is done. This is the last step, and YOU must do it, because
+is-a.dev rejects pull requests that look AI-written.
+
+1. Open this link (it compares your fork with is-a.dev/register):
+   https://github.com/is-a-dev/register/compare/main...CipherS88:register:main?expand=1
+
+2. Click "Create pull request". GitHub fills the title and the template for you.
+
+3. In the template, tick every checkbox: change [ ] to [x] (lowercase x, no spaces).
+   Do not change any other words in that section.
+
+4. Between these two lines:
+   <!-- WEBSITE_PREVIEW_START -->
+   <!-- WEBSITE_PREVIEW_END -->
+   put your live link on its own line:
+   https://ciphers88.github.io/ifemsami/
+
+5. Between these two lines:
+   <!-- WEBSITE_PURPOSE_START -->
+   <!-- WEBSITE_PURPOSE_END -->
+   write one or two short sentences in YOUR OWN WORDS about why you want the page.
+   Example idea (do not copy it, write your own):
+   "This is my personal page. It shows who I am, my skills and my projects."
+
+6. Click "Create pull request" again to send it.
+
+7. Wait 1-2 days. Check the pull request now and then. If they ask for a change,
+   do it in your fork (CipherS88/register) and tell them in a comment.
+
+AFTER IT IS MERGED (final small step)
+- Open your repo: https://github.com/CipherS88/ifemsami
+- Click "Add file" > "Create new file". Name it: CNAME
+  (capital letters, no file extension). Put this one line in it:
+  ifemsami.is-a.dev
+  Then click "Commit changes".
+- Wait a few minutes. Your site is then live at https://ifemsami.is-a.dev/
+
+NOTE ON THE EMAIL
+- Your domains/ifemsami.json in the fork uses:
+  "email": "CipherS88@users.noreply.github.com"
+- This is a valid GitHub contact address. If you want your real email instead,
+  edit the file in your fork BEFORE you open the pull request.
