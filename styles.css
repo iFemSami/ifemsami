@@ -259,6 +259,7 @@ body{
 .sc-tiktok{--brand:#25f4ee;--brand-ink:#111}
 .sc-x{--brand:#e7e9ea;--brand-ink:#111}
 .sc-telegram{--brand:#26a5e4;--brand-ink:#fff}
+.sc-reddit{--brand:#ff4500;--brand-ink:#fff}
 @keyframes socialIn{from{opacity:0;transform:translateY(10px) scale(.98)}to{opacity:1;transform:none}}
 @keyframes glowPulse{0%,100%{opacity:.16;transform:translate3d(0,0,0) scale(1)}50%{opacity:.4;transform:translate3d(8%,-4%,0) scale(1.12)}}
 @keyframes sweep{0%,55%{left:-70%}90%,100%{left:130%}}
