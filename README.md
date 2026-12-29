@@ -2,7 +2,6 @@
 
 <img src="https://capsule-render.vercel.app/api?type=waving&color=ff9ecb&height=170&section=header&text=ifemsami&fontSize=64&fontColor=ffffff&fontAlignY=40&animation=fadeIn" width="100%" alt="ifemsami" />
 
-<img src="assets/anime-girl.svg" width="72%" alt="anime girl" />
 
 <a href="https://git.io/typing-svg"><img src="https://readme-typing-svg.demolab.com?font=Gaegu&weight=700&size=26&pause=900&color=E75480&center=true&vCenter=true&width=600&lines=%E2%9C%BF+anime+girl+%E2%99%A1+coder+%E2%99%A1+gamer+%E2%9C%BF;%E2%9C%BF+welcome+to+my+little+world+%E2%9C%BF;%E2%9C%BF+made+with+love+and+code+%E2%99%A1+%E2%9C%BF" alt="typing" /></a>
 
@@ -18,7 +17,7 @@
 
 <div align="center">
 
-`ifemsami` — anime girl who loves cute things and clean code. ♡
+`ifemsami` what ?? trust me u dont wanna know me 
 
 </div>
 
