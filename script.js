@@ -1,4 +1,3 @@
-// ---- Sparkle stars on background canvas ----
 (function () {
   const c = document.getElementById('stars');
   if (!c) return;
@@ -29,7 +28,6 @@
       const alpha = s.a * (0.55 + 0.45 * Math.sin(s.p + t * s.s));
       ctx.fillStyle = 'rgba(225,220,255,' + alpha.toFixed(3) + ')';
       if (s.big) {
-        // 4-point glint
         ctx.save();
         ctx.translate(s.x, s.y);
         ctx.beginPath();
@@ -58,7 +56,6 @@
   if (reduce) draw(0); else requestAnimationFrame(draw);
 })();
 
-// ---- Boot gate ----
 (function () {
   const gate = document.getElementById('gate');
   const enter = document.getElementById('enter');
@@ -80,7 +77,6 @@
   });
 })();
 
-// ---- Tabs ----
 (function () {
   const tabs = Array.from(document.querySelectorAll('.tab'));
   const panels = Array.from(document.querySelectorAll('.tpanel'));
@@ -110,7 +106,6 @@
   });
 })();
 
-// ---- +18 reveal ----
 (function () {
   const btn = document.getElementById('adultBtn');
   const lock = document.getElementById('adultLock');
@@ -122,7 +117,6 @@
   });
 })();
 
-// ---- Album (loads photos from the GitHub repo, hides 18* names behind glass) ----
 (function () {
   const grid = document.getElementById('albumGrid');
   if (!grid) return;
@@ -179,7 +173,6 @@
     if (lastFocus && lastFocus.focus) lastFocus.focus();
   }
 
-  // Photos stay on the site: no new tab, no context menu, no drag to save.
   [grid, lb].forEach((el) => {
     if (!el) return;
     el.addEventListener('contextmenu', (e) => e.preventDefault());
@@ -280,7 +273,6 @@
   load();
 })();
 
-// ---- Background music (YouTube, starts when the visitor enters) ----
 (function () {
   const VIDEO_ID = 'kjyk2maXrUo';
   const host = document.getElementById('bgm');
@@ -338,8 +330,19 @@
   document.head.appendChild(tag);
 })();
 
-// ---- View counter ----
 (function () {
   const el = document.getElementById('views');
-  if (el) el.textContent = '5391';
+  if (!el) return;
+  const BASE = 5391;
+  const COUNTER = 'ifemsami.github.io/visitors';
+  let seen = false;
+  try { seen = sessionStorage.getItem('ifem-seen') === '1'; } catch (e) {}
+  fetch('https://abacus.jasoncameron.dev/' + (seen ? 'get/' : 'hit/') + COUNTER)
+    .then((r) => { if (!r.ok) throw new Error('bad'); return r.json(); })
+    .then((d) => {
+      if (typeof d.value !== 'number') throw new Error('bad');
+      el.textContent = d.value;
+      if (!seen) { try { sessionStorage.setItem('ifem-seen', '1'); } catch (e) {} }
+    })
+    .catch(() => { el.textContent = BASE; });
 })();
