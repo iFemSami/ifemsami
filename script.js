@@ -126,15 +126,10 @@
 (function () {
   const grid = document.getElementById('albumGrid');
   if (!grid) return;
-  const API = 'https://api.github.com/repos/iFemSami/ifemsami/contents/';
+  const TREE = 'https://api.github.com/repos/iFemSami/ifemsami/git/trees/main?recursive=1';
+  const RAW = 'https://raw.githubusercontent.com/iFemSami/ifemsami/main/';
   const IMG = /\.(jpe?g|png|gif|webp|avif)$/i;
   const FALLBACK = ['img/banner.jpg', 'img/avatar.jpg'];
-
-  function api(path) {
-    return fetch(API + path)
-      .then((r) => (r.ok ? r.json() : []))
-      .catch(() => []);
-  }
 
   function stem(name) { return name.replace(/\.[^.]+$/, ''); }
   function isNsfw(name) { return /^18/i.test(stem(name)); }
@@ -216,21 +211,25 @@
   }
 
   async function load() {
-    const [album, img, root] = await Promise.all([api('img/album'), api('img'), api('')]);
-    const pick = (list, skipDefaults) => (Array.isArray(list) ? list : []).filter(
-      (f) => f.type === 'file' && IMG.test(f.name) && !(skipDefaults && /^(avatar|banner)\./i.test(f.name))
-    );
-    const files = [
-      ...pick(album, false),
-      ...pick(img, true),
-      ...pick(root, false),
-    ];
+    let files = [];
+    try {
+      const res = await fetch(TREE);
+      if (res.ok) {
+        const data = await res.json();
+        files = (data.tree || [])
+          .filter((f) => f.type === 'blob' && IMG.test(f.path) && !/^img\/(avatar|banner)\./i.test(f.path))
+          .map((f) => ({ name: f.path.split('/').pop(), path: f.path }));
+      }
+    } catch (e) { files = []; }
     if (!files.length) {
       render(FALLBACK.map((src) => ({ src, name: src.split('/').pop() })));
       return;
     }
     files.sort((a, b) => a.name.localeCompare(b.name, undefined, { numeric: true }));
-    render(files.map((f) => ({ src: f.download_url || f.url, name: f.name })));
+    render(files.map((f) => ({
+      src: RAW + f.path.split('/').map(encodeURIComponent).join('/'),
+      name: f.name,
+    })));
   }
 
   load();

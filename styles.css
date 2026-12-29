@@ -226,9 +226,11 @@ body{
   animation-delay:calc(var(--i,0) * 60ms);
 }
 .social-card::before{
-  content:"";position:absolute;inset:-45%;z-index:-1;pointer-events:none;
-  background:conic-gradient(from 0deg,transparent 0 34%,var(--brand) 50%,transparent 66% 100%);
-  opacity:.28;animation:spinGlow 7s linear infinite;
+  content:"";position:absolute;inset:-30%;z-index:-1;pointer-events:none;
+  background:radial-gradient(circle at 22% 50%,var(--brand) 0%,transparent 58%);
+  opacity:.22;filter:blur(8px);
+  animation:glowPulse 4s ease-in-out infinite;
+  animation-delay:calc(var(--i,0) * .35s);
 }
 .social-card::after{
   content:"";position:absolute;top:0;left:-70%;width:45%;height:100%;z-index:-1;pointer-events:none;
@@ -263,7 +265,7 @@ body{
 .sc-x{--brand:#e7e9ea;--brand-ink:#111}
 .sc-telegram{--brand:#26a5e4;--brand-ink:#fff}
 @keyframes socialIn{from{opacity:0;transform:translateY(10px) scale(.98)}to{opacity:1;transform:none}}
-@keyframes spinGlow{to{transform:rotate(360deg)}}
+@keyframes glowPulse{0%,100%{opacity:.16;transform:translate3d(0,0,0) scale(1)}50%{opacity:.4;transform:translate3d(8%,-4%,0) scale(1.12)}}
 @keyframes sweep{0%,55%{left:-70%}90%,100%{left:130%}}
 @keyframes iconFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
 
@@ -373,6 +375,7 @@ body{
 @media (max-width:640px){
   .wrap{padding:56px 12px 64px;gap:16px}
   .panel{border-radius:24px;padding:14px 16px 20px}
+  .tab{padding:8px 10px;font-size:12px}
   .social-grid{grid-template-columns:1fr}
   .album{grid-template-columns:repeat(auto-fill,minmax(110px,1fr))}
   .ach{padding:12px}
