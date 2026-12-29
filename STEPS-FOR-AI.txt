@@ -5,7 +5,7 @@ STEPS FOR YOUR AI — PUT THE IFEMSAMI SITE ONLINE FOR FREE
 Paste this whole text into your AI. The site files are in ifemsami-site.zip.
 
 WHAT WE HAVE
-- A static website clone of frail.lol/ifemsami. No build step, no framework.
+- A static personal website for iFemSami. No build step, no framework.
 - Files in the zip: index.html, styles.css, script.js, CNAME, img/avatar.jpg, img/banner.jpg
 - CNAME already contains: ifemsami.is-a.dev
 - Target free domain: ifemsami.is-a.dev (free forever, run by is-a.dev)
