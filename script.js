@@ -80,6 +80,48 @@
   });
 })();
 
+// ---- Tabs ----
+(function () {
+  const tabs = Array.from(document.querySelectorAll('.tab'));
+  const panels = Array.from(document.querySelectorAll('.tpanel'));
+  if (!tabs.length) return;
+
+  function select(tab) {
+    tabs.forEach((t) => {
+      const on = t === tab;
+      t.classList.toggle('active', on);
+      t.setAttribute('aria-selected', on ? 'true' : 'false');
+      t.tabIndex = on ? 0 : -1;
+    });
+    const id = tab.getAttribute('aria-controls');
+    panels.forEach((p) => p.classList.toggle('active', p.id === id));
+  }
+
+  tabs.forEach((tab, i) => {
+    tab.tabIndex = tab.classList.contains('active') ? 0 : -1;
+    tab.addEventListener('click', () => select(tab));
+    tab.addEventListener('keydown', (e) => {
+      if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+      e.preventDefault();
+      const next = tabs[(i + (e.key === 'ArrowRight' ? 1 : -1) + tabs.length) % tabs.length];
+      select(next);
+      next.focus();
+    });
+  });
+})();
+
+// ---- +18 reveal ----
+(function () {
+  const btn = document.getElementById('adultBtn');
+  const lock = document.getElementById('adultLock');
+  const content = document.getElementById('adultContent');
+  if (!btn || !lock || !content) return;
+  btn.addEventListener('click', () => {
+    lock.hidden = true;
+    content.hidden = false;
+  });
+})();
+
 // ---- View counter (local demo count) ----
 (function () {
   const el = document.getElementById('views');

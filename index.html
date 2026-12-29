@@ -107,6 +107,61 @@
       </div>
     </div>
   </article>
+
+  <section class="panel" id="panel" aria-label="More about iFemSami">
+    <div class="tabs" role="tablist" aria-label="Sections">
+      <button class="tab active" type="button" role="tab" id="tab-about" aria-selected="true" aria-controls="p-about">About me</button>
+      <button class="tab" type="button" role="tab" id="tab-social" aria-selected="false" aria-controls="p-social">Social</button>
+      <button class="tab" type="button" role="tab" id="tab-album" aria-selected="false" aria-controls="p-album">Album</button>
+      <button class="tab tab-adult" type="button" role="tab" id="tab-adult" aria-selected="false" aria-controls="p-adult">+18 stuff</button>
+    </div>
+
+    <div class="tab-panels">
+      <div class="tpanel active" role="tabpanel" id="p-about" aria-labelledby="tab-about">
+        <h3>About me</h3>
+        <p>Hi, I am iFemSami. I write code and do data analysis. I like Rust, Python and MIPS assembly. In my free time I play Valorant, CS2 and Overwatch.</p>
+        <div class="tags">
+          <span class="tag">Rust</span>
+          <span class="tag">Python</span>
+          <span class="tag">MIPS assembly</span>
+          <span class="tag">Valorant</span>
+          <span class="tag">CS2</span>
+          <span class="tag">Overwatch</span>
+        </div>
+      </div>
+
+      <div class="tpanel" role="tabpanel" id="p-social" aria-labelledby="tab-social">
+        <h3>Social</h3>
+        <ul class="socials">
+          <li><a href="https://github.com/iFemSami" target="_blank" rel="noopener noreferrer">GitHub <span>@iFemSami</span></a></li>
+          <!-- Add more social links here (copy one line):
+          <li><a href="https://example.com/you" target="_blank" rel="noopener noreferrer">Discord <span>@yourname</span></a></li>
+          -->
+        </ul>
+      </div>
+
+      <div class="tpanel" role="tabpanel" id="p-album" aria-labelledby="tab-album">
+        <h3>Album</h3>
+        <div class="album">
+          <a href="img/banner.jpg" target="_blank" rel="noopener"><img src="img/banner.jpg" alt="Banner"></a>
+          <a href="img/avatar.jpg" target="_blank" rel="noopener"><img src="img/avatar.jpg" alt="Avatar"></a>
+          <!-- Add more photos here: put files in img/ and copy a line like the ones above. -->
+        </div>
+      </div>
+
+      <div class="tpanel" role="tabpanel" id="p-adult" aria-labelledby="tab-adult">
+        <h3>+18 stuff</h3>
+        <div class="adult-lock" id="adultLock">
+          <p>This part is for adults only. It can have mature content.</p>
+          <button class="adult-btn" id="adultBtn" type="button">I am 18 or older - show</button>
+        </div>
+        <div class="adult-content" id="adultContent" hidden>
+          <!-- Put your +18 content here: text, links or images. -->
+          <p>No content here yet. Add it in index.html.</p>
+        </div>
+      </div>
+    </div>
+  </section>
 </main>
 
 <div class="credit">frail.lol/</div>
