@@ -280,18 +280,8 @@
   load();
 })();
 
-// ---- View counter (local demo count) ----
+// ---- View counter ----
 (function () {
   const el = document.getElementById('views');
-  if (!el) return;
-  let n = 1;
-  try {
-    n = parseInt(localStorage.getItem('ifemsami_views') || '0', 10) || 0;
-    if (!sessionStorage.getItem('ifemsami_counted')) {
-      n += 1;
-      sessionStorage.setItem('ifemsami_counted', '1');
-      localStorage.setItem('ifemsami_views', String(n));
-    }
-  } catch (e) { n = 1; }
-  el.textContent = String(n);
+  if (el) el.textContent = '5391';
 })();

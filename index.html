@@ -26,14 +26,6 @@
   <canvas id="stars"></canvas>
 </div>
 
-<!-- Top left logo -->
-<a class="logo-btn" href="#" aria-label="Home" onclick="return false">
-  <svg viewBox="0 0 24 24" width="22" height="22" fill="none">
-    <path d="M5 19c2-7 6-11 12-13-1 6-4 11-9 13" stroke="#7fb6ff" stroke-width="2" stroke-linecap="round"/>
-    <path d="M8 16c3-1 6-1 9 1" stroke="#cfe4ff" stroke-width="2" stroke-linecap="round"/>
-  </svg>
-</a>
-
 <!-- Boot / age gate -->
 <section class="gate" id="gate" role="dialog" aria-label="Age check">
   <div class="gate-inner">
@@ -71,18 +63,31 @@
             <span class="name-text">iFemSami</span>
             <span class="petals" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>
           </h2>
-          <div class="badge" title="Verified">
-            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#99c5ff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M12 2v20M4.2 6.5l15.6 11M19.8 6.5L4.2 17.5"/>
-              <path d="M12 5l-2-2M12 5l2-2M12 19l-2 2M12 19l2 2"/>
-            </svg>
-          </div>
+          <svg class="vbadge name-verified" viewBox="0 0 24 24" width="24" height="24" aria-label="Verified" role="img">
+            <path fill="#1d9bf0" d="M12 1.8l2.5 2.2 3.3-.2.8 3.2 2.8 1.8-1.4 3 1.4 3-2.8 1.8-.8 3.2-3.3-.2L12 22.2l-2.5-2.2-3.3.2-.8-3.2-2.8-1.8 1.4-3-1.4-3 2.8-1.8.8-3.2 3.3.2L12 1.8z"/>
+            <path d="M8.2 12.3l2.5 2.4 5.1-5.2" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
         </div>
 
         <div class="meta">
           <span class="meta-item">
             <svg viewBox="0 0 24 24" width="14" height="14" fill="#99c5ff"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5Z"/></svg>
             <span>Pornhub HQ</span>
+          </span>
+        </div>
+
+        <div class="badges">
+          <span class="dbadge db-early">
+            <svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor" aria-hidden="true"><path d="M7 3h10l4 5.5L12 21 3 8.5 7 3zm1.2 2L5.6 8h3.1L10 5H8.2zm4.6 0l-1.3 3h3.1l-1.3-3h-.5zm2.9 0l1.3 3h3.1l-2.6-3h-1.8zM5.3 10l4 5.5L7.8 10H5.3zm4.6 0l1.3 5.6L12 16.8l.8-1.2 1.3-5.6h-4.2zm6.6 0l-1.5 5.5 4-5.5h-2.5z"/></svg>
+            Discord Early Supporter
+          </span>
+          <span class="dbadge db-coder">
+            <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6l-5 6 5 6M16 6l5 6-5 6"/></svg>
+            Discord Coder
+          </span>
+          <span class="dbadge db-gold">
+            <svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor" aria-hidden="true"><path d="M8 2h8v6a4 4 0 0 1-8 0V2zM6 4H3v1a4 4 0 0 0 3.3 3.9A6 6 0 0 1 6 7V4zm12 0h3v1a4 4 0 0 1-3.3 3.9A6 6 0 0 0 18 7V4zM11 12h2v4h-2v-4zM8 18h8v3H8v-3z"/></svg>
+            Gold Hunter
           </span>
         </div>
 
@@ -102,7 +107,7 @@
             <path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12Z"/>
             <circle cx="12" cy="12" r="2.6" fill="#99c5ff" stroke="none"/>
           </svg>
-          <span id="views">1</span>
+          <span id="views">5391</span>
         </span>
       </div>
     </div>
