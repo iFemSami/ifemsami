@@ -107,17 +107,6 @@
 })();
 
 (function () {
-  const btn = document.getElementById('adultBtn');
-  const lock = document.getElementById('adultLock');
-  const content = document.getElementById('adultContent');
-  if (!btn || !lock || !content) return;
-  btn.addEventListener('click', () => {
-    lock.hidden = true;
-    content.hidden = false;
-  });
-})();
-
-(function () {
   const grid = document.getElementById('albumGrid');
   if (!grid) return;
   const TREE = 'https://api.github.com/repos/iFemSami/ifemsami/git/trees/main?recursive=1';
