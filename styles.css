@@ -197,7 +197,7 @@ body{
 }
 .tab:hover{background:rgba(255,255,255,.09);color:#fff}
 .tab.active{background:rgba(153,197,255,.16);border-color:rgba(153,197,255,.45);color:#fff;box-shadow:0 0 18px rgba(153,197,255,.18)}
-.tab-adult.active{background:rgba(255,90,90,.14);border-color:rgba(255,90,90,.45);box-shadow:0 0 18px rgba(255,90,90,.15)}
+.tab-adult.active{background:rgba(153,197,255,.16);border-color:rgba(153,197,255,.45);box-shadow:0 0 18px rgba(153,197,255,.18)}
 .tab:focus-visible,.adult-btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .tab-panels{margin-top:14px}
 .tpanel{display:none}
@@ -335,6 +335,10 @@ body{
   margin-top:4px;padding:16px;border-radius:18px;
   background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.08);
 }
+.ach + .ach{margin-top:14px}
+.ach-kicker-x{color:rgba(231,233,234,.85)}
+.ach-label-x{color:#fff;background:rgba(231,233,234,.12);border-color:rgba(231,233,234,.3)}
+.ach-step-dot-x{background:#e7e9ea;box-shadow:0 0 10px rgba(231,233,234,.7)}
 .ach-head{display:flex;flex-direction:column;gap:4px;margin-bottom:10px}
 .ach-kicker{font-size:11px;text-transform:uppercase;letter-spacing:1.6px;color:rgba(153,197,255,.9)}
 .ach-top{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}

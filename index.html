@@ -118,7 +118,7 @@
       <button class="tab active" type="button" role="tab" id="tab-about" aria-selected="true" aria-controls="p-about">About me</button>
       <button class="tab" type="button" role="tab" id="tab-social" aria-selected="false" aria-controls="p-social">Social</button>
       <button class="tab" type="button" role="tab" id="tab-album" aria-selected="false" aria-controls="p-album">Album</button>
-      <button class="tab tab-adult" type="button" role="tab" id="tab-adult" aria-selected="false" aria-controls="p-adult">+18 stuff</button>
+      <button class="tab" type="button" role="tab" id="tab-adult" aria-selected="false" aria-controls="p-adult">Stats</button>
     </div>
 
     <div class="tab-panels">
@@ -196,7 +196,7 @@
       </div>
 
       <div class="tpanel" role="tabpanel" id="p-adult" aria-labelledby="tab-adult">
-        <h3>+18 stuff</h3>
+        <h3>Stats</h3>
         <div class="adult-lock" id="adultLock">
           <p>This part is for adults only. It can have mature content.</p>
           <button class="adult-btn" id="adultBtn" type="button">I am 18 or older - show</button>
@@ -229,8 +229,36 @@
             </div>
             <div class="ach-steps">
               <div class="ach-step"><span class="ach-step-dot"></span><div><strong>Month 1</strong><span>Reached Top 20% on Fansly</span></div></div>
-              <div class="ach-step"><span class="ach-step-dot"></span><div><strong>After that</strong><span>Went private only</span></div></div>
-              <div class="ach-step"><span class="ach-step-dot"></span><div><strong>Now</strong><span>Trading with people</span></div></div>
+              <div class="ach-step"><span class="ach-step-dot"></span><div><strong>After that</strong><span>Went private only and friends \ verified users only</span></div></div>
+            </div>
+          </div>
+          <div class="ach ach-x">
+            <div class="ach-head">
+              <span class="ach-kicker ach-kicker-x">X achievement</span>
+              <div class="ach-top"><strong>5K</strong><span>followers in 3 months</span></div>
+            </div>
+            <div class="ach-chart" role="img" aria-label="Line graph: my X followers grew to 5 thousand in 3 months, then stopped.">
+              <svg viewBox="0 0 560 190" aria-hidden="true">
+                <defs>
+                  <linearGradient id="achFillX" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0" stop-color="#e7e9ea" stop-opacity=".4"/>
+                    <stop offset="1" stop-color="#e7e9ea" stop-opacity="0"/>
+                  </linearGradient>
+                </defs>
+                <g stroke="rgba(255,255,255,.08)" stroke-width="1">
+                  <line x1="0" y1="40" x2="560" y2="40"/>
+                  <line x1="0" y1="85" x2="560" y2="85"/>
+                  <line x1="0" y1="130" x2="560" y2="130"/>
+                </g>
+                <path class="ach-area" d="M0 168 C70 164 120 156 190 140 S310 108 390 74 S480 32 530 28 L560 28 L560 190 L0 190 Z" fill="url(#achFillX)"/>
+                <path class="ach-line" pathLength="1" d="M0 168 C70 164 120 156 190 140 S310 108 390 74 S480 32 530 28 L560 28" fill="none" stroke="#e7e9ea" stroke-width="3" stroke-linecap="round"/>
+                <circle class="ach-dot" cx="530" cy="28" r="6" fill="#e7e9ea"/>
+              </svg>
+              <span class="ach-label ach-label-x">5K &middot; Month 3</span>
+            </div>
+            <div class="ach-steps">
+              <div class="ach-step"><span class="ach-step-dot ach-step-dot-x"></span><div><strong>In 3 months</strong><span>Reached 5K followers on X</span></div></div>
+              <div class="ach-step"><span class="ach-step-dot ach-step-dot-x"></span><div><strong>Now</strong><span>Stopped because of the new changes on X</span></div></div>
             </div>
           </div>
         </div>
