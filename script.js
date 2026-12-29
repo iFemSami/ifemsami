@@ -122,6 +122,120 @@
   });
 })();
 
+// ---- Album (loads photos from the GitHub repo, hides 18* names behind glass) ----
+(function () {
+  const grid = document.getElementById('albumGrid');
+  if (!grid) return;
+  const API = 'https://api.github.com/repos/iFemSami/ifemsami/contents/';
+  const IMG = /\.(jpe?g|png|gif|webp|avif)$/i;
+  const FALLBACK = ['img/banner.jpg', 'img/avatar.jpg'];
+
+  function api(path) {
+    return fetch(API + path)
+      .then((r) => (r.ok ? r.json() : []))
+      .catch(() => []);
+  }
+
+  function stem(name) { return name.replace(/\.[^.]+$/, ''); }
+  function isNsfw(name) { return /^18/i.test(stem(name)); }
+
+  function addShards(glass) {
+    const wrap = glass.querySelector('.shards');
+    if (!wrap) return;
+    const N = 8;
+    for (let k = 0; k < N; k++) {
+      const a0 = (k / N) * Math.PI * 2;
+      const a1 = ((k + 1) / N) * Math.PI * 2;
+      const am = (a0 + a1) / 2;
+      const x0 = (50 + Math.cos(a0) * 90).toFixed(1);
+      const y0 = (50 + Math.sin(a0) * 90).toFixed(1);
+      const x1 = (50 + Math.cos(a1) * 90).toFixed(1);
+      const y1 = (50 + Math.sin(a1) * 90).toFixed(1);
+      const s = document.createElement('i');
+      s.style.clipPath = 'polygon(50% 50%, ' + x0 + '% ' + y0 + '%, ' + x1 + '% ' + y1 + '%)';
+      s.style.setProperty('--dx', (Math.cos(am) * 70).toFixed(0) + 'px');
+      s.style.setProperty('--dy', (Math.sin(am) * 70).toFixed(0) + 'px');
+      s.style.setProperty('--rot', ((k % 2 ? 1 : -1) * (25 + (k * 13) % 40)) + 'deg');
+      s.style.setProperty('--d', (k * 0.025).toFixed(3) + 's');
+      wrap.appendChild(s);
+    }
+  }
+
+  function render(items) {
+    grid.textContent = '';
+    const frag = document.createDocumentFragment();
+    items.forEach((item, i) => {
+      const nsfw = isNsfw(item.name);
+      const card = document.createElement('a');
+      card.className = 'album-item' + (nsfw ? ' nsfw' : '');
+      card.href = item.src;
+      card.target = '_blank';
+      card.rel = 'noopener noreferrer';
+      card.style.setProperty('--i', i);
+
+      const img = document.createElement('img');
+      img.src = item.src;
+      img.alt = nsfw ? '18+ photo' : stem(item.name);
+      img.loading = 'lazy';
+      card.appendChild(img);
+
+      if (nsfw) {
+        const glass = document.createElement('span');
+        glass.className = 'glass';
+        glass.setAttribute('role', 'button');
+        glass.setAttribute('tabindex', '0');
+        glass.setAttribute('aria-label', '18+ photo. Hover or tap to break the glass.');
+        glass.innerHTML =
+          '<span class="glass-face">' +
+            '<svg class="glass-lock" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>' +
+            '<span class="glass-text">18+<small>Hover or tap to break the glass</small></span>' +
+          '</span><span class="shards"></span>';
+        addShards(glass);
+
+        const breakGlass = () => {
+          if (card.classList.contains('broken')) return;
+          card.classList.add('broken');
+          glass.setAttribute('aria-hidden', 'true');
+          glass.removeAttribute('role');
+          glass.tabIndex = -1;
+        };
+        card.addEventListener('mouseenter', breakGlass);
+        card.addEventListener('click', (e) => {
+          if (!card.classList.contains('broken')) { e.preventDefault(); breakGlass(); }
+        });
+        card.addEventListener('keydown', (e) => {
+          if (!card.classList.contains('broken') && (e.key === 'Enter' || e.key === ' ')) {
+            e.preventDefault(); breakGlass();
+          }
+        });
+        card.appendChild(glass);
+      }
+      frag.appendChild(card);
+    });
+    grid.appendChild(frag);
+  }
+
+  async function load() {
+    const [album, img, root] = await Promise.all([api('img/album'), api('img'), api('')]);
+    const pick = (list, skipDefaults) => (Array.isArray(list) ? list : []).filter(
+      (f) => f.type === 'file' && IMG.test(f.name) && !(skipDefaults && /^(avatar|banner)\./i.test(f.name))
+    );
+    const files = [
+      ...pick(album, false),
+      ...pick(img, true),
+      ...pick(root, false),
+    ];
+    if (!files.length) {
+      render(FALLBACK.map((src) => ({ src, name: src.split('/').pop() })));
+      return;
+    }
+    files.sort((a, b) => a.name.localeCompare(b.name, undefined, { numeric: true }));
+    render(files.map((f) => ({ src: f.download_url || f.url, name: f.name })));
+  }
+
+  load();
+})();
+
 // ---- View counter (local demo count) ----
 (function () {
   const el = document.getElementById('views');
