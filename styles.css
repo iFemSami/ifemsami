@@ -386,7 +386,7 @@ body{
   .content{padding:0 18px 20px}
   .avatar{left:18px;top:-46px}
   .avatar img{width:88px;height:88px}
-  .info{margin-left:0;margin-top:56px;min-height:0}
+  .info{margin-left:0;margin-top:0;padding-top:54px;min-height:0}
   .name{font-size:26px}
   .petals i{font-size:26px}
   .bio{font-size:15px}
